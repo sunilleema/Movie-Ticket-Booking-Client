@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js?v=10" defer></script>
+</head>
+<body>
+
+    <h1>Movie Ticket Booking</h1>
+
+    <!-- LOGIN -->
+    <div class="box" id="login">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="message"></p>
+    </div>
+
+    <!-- MOVIE SELECTION -->
+    <div class="box" id="movies" hidden>
+        <h2>Select Movie</h2>
+        <select id="movie">
+            <option value="KGF Chapter 2">KGF Chapter 2</option>
+            <option value="Pushpa 2">Pushpa 2</option>
+            <option value="Kalki 2898 AD">Kalki 2898 AD</option>
+            <option value="Devara">Devara</option>
+        </select>
+        <button onclick="showPage('theatre')">Continue</button>
+    </div>
+
+    <!-- THEATRE AND TIME -->
+    <div class="box" id="theatre" hidden>
+        <h2>Select Theatre</h2>
+
+        <select id="cinema">
+            <option value="PVR Cinemas">PVR Cinemas</option>
+            <option value="INOX Cinemas">INOX Cinemas</option>
+        </select>
+
+        <h3>Select Show Time</h3>
+
+        <select id="time">
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="2:00 PM">2:00 PM</option>
+            <option value="6:00 PM">6:00 PM</option>
+        </select>
+
+        <button onclick="openSeats()">Continue</button>
+    </div>
+
+    <!-- SEAT SELECTION -->
+    <div class="box" id="seatsPage" hidden>
+        <h2>Select Your Seats</h2>
+
+        <div class="screen">SCREEN</div>
+
+        <div id="seatLayout"></div>
+
+        <div class="legend">
+            <span><i class="green"></i> Available</span>
+            <span><i class="blue"></i> Selected</span>
+            <span><i class="red"></i> Booked</span>
+        </div>
+
+        <h3 id="seatInfo">Selected Seats: None</h3>
+        <h3 id="total">Total: Rs. 0.00</h3>
+
+        <button onclick="bookTickets()">Confirm Booking</button>
+
+        <div id="ticket"></div>
+    </div>
+
+</body>
+</html>
